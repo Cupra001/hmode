@@ -1,4 +1,4 @@
-const SECRET = '672007';
+const SECRET = '0000';
 const gate = document.getElementById('gate');
 const overlay = document.getElementById('overlay');
 const input = document.getElementById('codeInput');
@@ -19,7 +19,7 @@ function tryUnlock() {
         song.currentTime = 0; song.volume = 0.85;
         const p = song.play(); if (p) p.catch(() => { });
     } else {
-        errorEl.textContent = 'كلمة السر غير صحيحة 💔 حاولي مرة أخرى';
+        errorEl.textContent = 'كلمة السر غير صحيحة ❌ حاول مرة أخرى يا بطل';
         errorEl.classList.remove('shake'); void errorEl.offsetWidth; errorEl.classList.add('shake');
         input.value = ''; input.focus();
     }
@@ -29,7 +29,8 @@ input.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryUnlock(); }
 closeBtn.addEventListener('click', () => { overlay.hidden = true; gate.hidden = false; input.value = ''; song.pause(); stopHeartsRain(); });
 muteBtn.addEventListener('click', () => { song.muted = !song.muted; muteBtn.textContent = song.muted ? '🔇' : '🔊'; });
 
-const RAIN = ['💗', '💖', '🌸', '🦋', '🤍', '✨', '🌷'];
+// أيموجيات المطر المتساقط عند فتح الرسالة (أيموجيات شبابية وحماسية)
+const RAIN = ['👑', '🔥', '⚡', '💪', '🦅', '✨', '🤍', '😎'];
 function startHeartsRain() {
     stopHeartsRain();
     rainTimer = setInterval(() => {
@@ -45,7 +46,8 @@ function startHeartsRain() {
 }
 function stopHeartsRain() { if (rainTimer) clearInterval(rainTimer); rainTimer = null; heartsRain.innerHTML = ''; }
 
-const EMOJIS = ['🦋', '🌸', '✨', '💗', '🌷', '💖', '🦋', '🌸'];
+// أيموجيات الخلفية المتحركة
+const EMOJIS = ['👑', '🔥', '⚡', '💪', '🦅', '✨', '🤍', '😎'];
 const container = document.getElementById('particles');
 for (let i = 0; i < 18; i++) {
     const span = document.createElement('span'); span.className = 'particle';
